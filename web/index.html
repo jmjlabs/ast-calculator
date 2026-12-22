@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ast-calculator — Pratt Expression Compiler &amp; Stack VM | @jmjlabs</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div>
+      <div class="eyebrow">@jmjlabs // Category 2 — Parsers &amp; Compilers (Java 25 + TeaVM)</div>
+      <h1>ast-calculator</h1>
+      <p class="subtitle">Top-down Pratt operator-precedence parser, compile-time constant folder, user function/variable environment, and stack-bytecode VM compiled from Java via TeaVM.</p>
+    </div>
+    <div id="wasmStatus" class="runtime-badge">Booting TeaVM Java Runtime...</div>
+  </header>
+
+  <main class="grid-layout">
+    <section class="panel">
+      <div class="panel-title">
+        <span>Mathematical Script &amp; Optimizer</span>
+        <span>Pratt Binding Powers</span>
+      </div>
+
+      <div class="preset-bar">
+        <button type="button" data-preset="fn">Functions &amp; Let Bindings</button>
+        <button type="button" data-preset="prec">Precedence (-2^2 vs 2^3^2)</button>
+        <button type="button" data-preset="fold">Constant-Folding Diff</button>
+        <button type="button" data-preset="trig">Implicit 2pi &amp; Trig</button>
+      </div>
+
+      <div class="inline-fields">
+        <div class="field-group">
+          <label for="foldOpt">Compile-Time Constant Folding</label>
+          <select id="foldOpt">
+            <option value="false" selected>Disabled (Show Full Stack Bytecode)</option>
+            <option value="true">Enabled (Collapse Pure Constant Subtrees)</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="viewMode">Compiler Stage View</label>
+          <select id="viewMode">
+            <option value="all" selected>Results + AST + Stack Bytecode</option>
+            <option value="ast">Pratt AST Tree Only</option>
+            <option value="bc">Stack-VM Disassembly Only</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label for="exprInput">Multi-Line Expression Program (Supports fn, let, !, ^, gcd, lcm, trig)</label>
+        <textarea id="exprInput" style="min-height: 175px;">fn hypot(a, b) = sqrt(a^2 + b^2)
+let legA = 3(1 + 1)
+let legB = 2^3
+hypot(legA, legB) + 5! / 24</textarea>
+      </div>
+
+      <button id="evalBtn" type="button" class="btn-primary">Compile &amp; Execute on Stack VM</button>
+    </section>
+
+    <section class="panel">
+      <div class="panel-title">
+        <span>Evaluation, AST &amp; Bytecode Disassembly</span>
+        <span id="resBadge">Idle</span>
+      </div>
+
+      <div id="terminalOut" class="terminal-box">Waiting for TeaVM AOT Java runtime...</div>
+
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-label">Final Result</div>
+          <div id="mResult" class="metric-val">—</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">VM Instructions</div>
+          <div id="mIns" class="metric-val">0</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Jinto Josan — Independent Solution Architect &amp; Systems Engineer</span>
+    <span><a href="https://github.com/jmjlabs/ast-calculator">github.com/jmjlabs/ast-calculator</a> &middot; <a href="https://jinto-josan.github.io">jinto-josan.github.io</a></span>
+  </footer>
+
+  <script src="./teavm.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
